@@ -92,6 +92,26 @@ export function resolveKeyboardAction(key: string): DeckKeyboardAction | null {
   }
 }
 
+export function resolveStageClickAction(
+  clientX: number,
+  viewportWidth: number,
+  currentSlideIndex: number,
+  totalSlides: number,
+): 'prev' | 'next' {
+  if (totalSlides > 2 && currentSlideIndex >= totalSlides - 1) {
+    return 'prev';
+  }
+  return classifyStageClick(clientX, viewportWidth);
+}
+
+export function shouldRunSalesTechMorph(
+  fromIndex: number,
+  toIndex: number,
+  reducedMotion: boolean,
+): boolean {
+  return !reducedMotion && fromIndex === 1 && toIndex === 2;
+}
+
 export function parseInitialSlideFromSearch(
   search: string,
   totalSlides: number,

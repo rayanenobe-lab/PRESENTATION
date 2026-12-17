@@ -91,13 +91,24 @@ function MaskedHeadlineLine({
 
 /**
  * Slide 1 — La Problématique SalesTech
- * 100% pixel-faithful 1920x1080 composition with a 2.40s Heavy Luxe reveal.
+ * 100% pixel-faithful 1920x1080 composition with a 2.40s Heavy Luxe reveal
+ * and Phase 1 eclipse support for the signature Slide 1 -> Slide 2 SalesTech Morph.
  */
 export function Slide1Problematique({
   replayKey,
   reducedMotion,
+  isMorphingToSlide2 = false,
 }: SlideComponentProps) {
   const lineDelays = [0.65, 0.81, 0.97, 1.13] as const;
+
+  const eclipseAnimate = isMorphingToSlide2
+    ? { opacity: 0, filter: 'blur(8px)' }
+    : null;
+  const eclipseTransition = {
+    duration: reducedMotion ? 0 : 0.55,
+    delay: 0,
+    ease: LUXURY_EASE,
+  };
 
   return (
     <motion.section
@@ -109,7 +120,10 @@ export function Slide1Problematique({
       animate={{ opacity: 1 }}
       exit={{
         opacity: 0,
-        transition: { duration: reducedMotion ? 0 : 0.55, ease: LUXURY_EASE },
+        transition: {
+          duration: reducedMotion || isMorphingToSlide2 ? 0 : 0.55,
+          ease: LUXURY_EASE,
+        },
       }}
     >
       {/* Phase 1 (0.0s -> 0.75s): The Silk Light Ignition */}
@@ -157,12 +171,18 @@ export function Slide1Problematique({
             ? { opacity: 1, y: 0, letterSpacing: '0.04em' }
             : { opacity: 0, y: -6, letterSpacing: '0.18em' }
         }
-        animate={{ opacity: 1, y: 0, letterSpacing: '0.04em' }}
-        transition={{
-          duration: reducedMotion ? 0 : 0.7,
-          delay: reducedMotion ? 0 : 0.35,
-          ease: LUXURY_EASE,
-        }}
+        animate={
+          eclipseAnimate ?? { opacity: 1, y: 0, letterSpacing: '0.04em' }
+        }
+        transition={
+          isMorphingToSlide2
+            ? eclipseTransition
+            : {
+                duration: reducedMotion ? 0 : 0.7,
+                delay: reducedMotion ? 0 : 0.35,
+                ease: LUXURY_EASE,
+              }
+        }
       >
         SALESTECH
       </motion.span>
@@ -175,12 +195,18 @@ export function Slide1Problematique({
             ? { opacity: 1, y: 0, letterSpacing: '0.04em' }
             : { opacity: 0, y: -6, letterSpacing: '0.18em' }
         }
-        animate={{ opacity: 1, y: 0, letterSpacing: '0.04em' }}
-        transition={{
-          duration: reducedMotion ? 0 : 0.7,
-          delay: reducedMotion ? 0 : 0.35,
-          ease: LUXURY_EASE,
-        }}
+        animate={
+          eclipseAnimate ?? { opacity: 1, y: 0, letterSpacing: '0.04em' }
+        }
+        transition={
+          isMorphingToSlide2
+            ? eclipseTransition
+            : {
+                duration: reducedMotion ? 0 : 0.7,
+                delay: reducedMotion ? 0 : 0.35,
+                ease: LUXURY_EASE,
+              }
+        }
       >
         SALESTECH
       </motion.span>
@@ -194,85 +220,135 @@ export function Slide1Problematique({
             : { opacity: 0, scale: 0.96, filter: 'blur(10px)' }
         }
         animate={
-          reducedMotion
+          eclipseAnimate ??
+          (reducedMotion
             ? { opacity: 1, scale: 1 }
             : {
                 opacity: 1,
                 scale: 1,
                 filter: 'blur(0px)',
                 transitionEnd: { filter: 'none' },
+              })
+        }
+        transition={
+          isMorphingToSlide2
+            ? eclipseTransition
+            : {
+                duration: reducedMotion ? 0 : 0.7,
+                delay: reducedMotion ? 0 : 0.35,
+                ease: LUXURY_EASE,
               }
         }
-        transition={{
-          duration: reducedMotion ? 0 : 0.7,
-          delay: reducedMotion ? 0 : 0.35,
-          ease: LUXURY_EASE,
-        }}
       >
         Mais la question est...
       </motion.p>
 
       {/* Phase 3 (0.65s -> 1.95s): Main Center 4-Line Headline */}
       <h1 className="slide1-headline mt-[25px] max-w-[1740px] text-center">
-        <MaskedHeadlineLine delay={lineDelays[0]} reducedMotion={reducedMotion}>
-          <span className="text-[#FFFFFF]">Face à la </span>
-          <GradientPhrase
-            gradientClassName="slide1-grad-desaffection"
-            sheenDelay={lineDelays[0] + 0.34}
+        <motion.div
+          animate={eclipseAnimate ?? { opacity: 1 }}
+          transition={eclipseTransition}
+        >
+          <MaskedHeadlineLine
+            delay={lineDelays[0]}
             reducedMotion={reducedMotion}
           >
-            désaffection silencieuse
-          </GradientPhrase>
-          <span className="text-[#FFFFFF]"> d’une clientèle</span>
-        </MaskedHeadlineLine>
+            <span className="text-[#FFFFFF]">Face à la </span>
+            <GradientPhrase
+              gradientClassName="slide1-grad-desaffection"
+              sheenDelay={lineDelays[0] + 0.34}
+              reducedMotion={reducedMotion}
+            >
+              désaffection silencieuse
+            </GradientPhrase>
+            <span className="text-[#FFFFFF]"> d’une clientèle</span>
+          </MaskedHeadlineLine>
+        </motion.div>
 
-        <MaskedHeadlineLine delay={lineDelays[1]} reducedMotion={reducedMotion}>
-          <span className="text-[#8D8E94]">dont l’</span>
-          <GradientPhrase
-            gradientClassName="slide1-grad-acte"
-            sheenDelay={lineDelays[1] + 0.34}
+        <motion.div
+          animate={eclipseAnimate ?? { opacity: 1 }}
+          transition={eclipseTransition}
+        >
+          <MaskedHeadlineLine
+            delay={lineDelays[1]}
             reducedMotion={reducedMotion}
           >
-            acte inaugural
-          </GradientPhrase>
-          <span className="text-[#8D8E94]"> demeure sans lendemain,</span>
-        </MaskedHeadlineLine>
+            <span className="text-[#8D8E94]">dont l’</span>
+            <GradientPhrase
+              gradientClassName="slide1-grad-acte"
+              sheenDelay={lineDelays[1] + 0.34}
+              reducedMotion={reducedMotion}
+            >
+              acte inaugural
+            </GradientPhrase>
+            <span className="text-[#8D8E94]"> demeure sans lendemain,</span>
+          </MaskedHeadlineLine>
+        </motion.div>
 
         <MaskedHeadlineLine delay={lineDelays[2]} reducedMotion={reducedMotion}>
-          <span className="text-[#FFFFFF]">par quels leviers la </span>
-          <GradientPhrase
-            gradientClassName="slide1-grad-salestech"
-            sheenDelay={lineDelays[2] + 0.34}
-            reducedMotion={reducedMotion}
+          <motion.span
+            className="inline-block text-[#FFFFFF]"
+            animate={eclipseAnimate ?? { opacity: 1 }}
+            transition={eclipseTransition}
           >
-            SalesTech
-          </GradientPhrase>
-          <span className="text-[#8D8E94]"> parvient-elle</span>
+            par quels leviers la&nbsp;
+          </motion.span>
+          <span
+            data-salestech-hero="true"
+            className={isMorphingToSlide2 ? 'inline-block opacity-0' : 'inline-block'}
+          >
+            <GradientPhrase
+              gradientClassName="slide1-grad-salestech"
+              sheenDelay={lineDelays[2] + 0.34}
+              reducedMotion={reducedMotion}
+            >
+              SalesTech
+            </GradientPhrase>
+          </span>
+          <motion.span
+            className="inline-block text-[#8D8E94]"
+            animate={eclipseAnimate ?? { opacity: 1 }}
+            transition={eclipseTransition}
+          >
+            &nbsp;parvient-elle
+          </motion.span>
         </MaskedHeadlineLine>
 
-        <MaskedHeadlineLine delay={lineDelays[3]} reducedMotion={reducedMotion}>
-          <span className="text-[#FFFFFF]">à raviver la confiance </span>
-          <span className="text-[#8D8E94]">et à </span>
-          <GradientPhrase
-            gradientClassName="slide1-grad-perenniser"
-            sheenDelay={lineDelays[3] + 0.34}
+        <motion.div
+          animate={eclipseAnimate ?? { opacity: 1 }}
+          transition={eclipseTransition}
+        >
+          <MaskedHeadlineLine
+            delay={lineDelays[3]}
             reducedMotion={reducedMotion}
           >
-            pérenniser le lien commercial ?
-          </GradientPhrase>
-        </MaskedHeadlineLine>
+            <span className="text-[#FFFFFF]">à raviver la confiance </span>
+            <span className="text-[#8D8E94]">et à </span>
+            <GradientPhrase
+              gradientClassName="slide1-grad-perenniser"
+              sheenDelay={lineDelays[3] + 0.34}
+              reducedMotion={reducedMotion}
+            >
+              pérenniser le lien commercial ?
+            </GradientPhrase>
+          </MaskedHeadlineLine>
+        </motion.div>
       </h1>
 
       {/* Phase 4 (1.75s -> 2.40s): The Grounding Epilogue */}
       <motion.p
         className="slide1-caption absolute bottom-[118px] inset-x-0 text-center"
         initial={reducedMotion ? { opacity: 1, y: 0 } : { opacity: 0, y: 16 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{
-          duration: reducedMotion ? 0 : 0.65,
-          delay: reducedMotion ? 0 : 1.75,
-          ease: LUXURY_EASE,
-        }}
+        animate={eclipseAnimate ?? { opacity: 1, y: 0 }}
+        transition={
+          isMorphingToSlide2
+            ? eclipseTransition
+            : {
+                duration: reducedMotion ? 0 : 0.65,
+                delay: reducedMotion ? 0 : 1.75,
+                ease: LUXURY_EASE,
+              }
+        }
       >
         <span className="block">
           Lorsque le départ d’un client devient visible,

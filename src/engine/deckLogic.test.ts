@@ -8,6 +8,8 @@ import {
   getNextSlideIndex,
   getPrevSlideIndex,
   classifyStageClick,
+  resolveStageClickAction,
+  shouldRunSalesTechMorph,
   isPointerInHudZone,
   formatSlideCounter,
   resolveKeyboardAction,
@@ -23,21 +25,34 @@ test('computeStageScale fits 1920x1080 proportionally across aspect ratios', () 
 });
 
 test('slide navigation clamps within bounds and supports extensible slide counts', () => {
-  assert.equal(clampSlideIndex(-2, 2), 0);
-  assert.equal(clampSlideIndex(5, 2), 1);
-  assert.equal(clampSlideIndex(Number.NaN, 2), 0);
-  assert.equal(getNextSlideIndex(0, 2), 1);
-  assert.equal(getNextSlideIndex(1, 2), 1);
-  assert.equal(getPrevSlideIndex(1, 2), 0);
-  assert.equal(getPrevSlideIndex(0, 2), 0);
-  assert.equal(getNextSlideIndex(1, 5), 2);
+  assert.equal(clampSlideIndex(-2, 3), 0);
+  assert.equal(clampSlideIndex(5, 3), 2);
+  assert.equal(clampSlideIndex(Number.NaN, 3), 0);
+  assert.equal(getNextSlideIndex(0, 3), 1);
+  assert.equal(getNextSlideIndex(1, 3), 2);
+  assert.equal(getNextSlideIndex(2, 3), 2);
+  assert.equal(getPrevSlideIndex(2, 3), 1);
+  assert.equal(getPrevSlideIndex(1, 3), 0);
+  assert.equal(getPrevSlideIndex(0, 3), 0);
 });
 
-test('classifyStageClick treats far-left 15% edge as reverse navigation', () => {
+test('classifyStageClick and resolveStageClickAction route stage clicks accurately', () => {
   assert.equal(classifyStageClick(0, 1000), 'prev');
   assert.equal(classifyStageClick(150, 1000), 'prev');
   assert.equal(classifyStageClick(151, 1000), 'next');
   assert.equal(classifyStageClick(800, 1000), 'next');
+  assert.equal(resolveStageClickAction(800, 1000, 0, 3), 'next');
+  assert.equal(resolveStageClickAction(800, 1000, 1, 3), 'next');
+  assert.equal(resolveStageClickAction(100, 1000, 1, 3), 'prev');
+  assert.equal(resolveStageClickAction(800, 1000, 2, 3), 'prev');
+  assert.equal(resolveStageClickAction(100, 1000, 2, 3), 'prev');
+});
+
+test('shouldRunSalesTechMorph triggers only on forward Slide 1 to Slide 2 with motion enabled', () => {
+  assert.equal(shouldRunSalesTechMorph(1, 2, false), true);
+  assert.equal(shouldRunSalesTechMorph(1, 2, true), false);
+  assert.equal(shouldRunSalesTechMorph(0, 1, false), false);
+  assert.equal(shouldRunSalesTechMorph(2, 1, false), false);
 });
 
 test('isPointerInHudZone triggers strictly within the bottom 60px band', () => {
@@ -47,9 +62,10 @@ test('isPointerInHudZone triggers strictly within the bottom 60px band', () => {
   assert.equal(isPointerInHudZone(901, 900), false);
 });
 
-test('formatSlideCounter formats zero-indexed slide progress cleanly', () => {
-  assert.equal(formatSlideCounter(0, 2), '00 / 01');
-  assert.equal(formatSlideCounter(1, 2), '01 / 01');
+test('formatSlideCounter formats zero-indexed slide progress cleanly for 3+ slides', () => {
+  assert.equal(formatSlideCounter(0, 3), '00 / 02');
+  assert.equal(formatSlideCounter(1, 3), '01 / 02');
+  assert.equal(formatSlideCounter(2, 3), '02 / 02');
   assert.equal(formatSlideCounter(2, 4), '02 / 03');
 });
 
@@ -67,9 +83,9 @@ test('resolveKeyboardAction maps presentation hotkeys accurately', () => {
 });
 
 test('parseInitialSlideFromSearch supports autostart and explicit slide index', () => {
-  assert.equal(parseInitialSlideFromSearch('', 2), 0);
-  assert.equal(parseInitialSlideFromSearch('?autostart=1', 2), 1);
-  assert.equal(parseInitialSlideFromSearch('?slide=1', 2), 1);
-  assert.equal(parseInitialSlideFromSearch('?slide=99', 2), 1);
-  assert.equal(parseInitialSlideFromSearch('?slide=abc', 2), 0);
+  assert.equal(parseInitialSlideFromSearch('', 3), 0);
+  assert.equal(parseInitialSlideFromSearch('?autostart=1', 3), 1);
+  assert.equal(parseInitialSlideFromSearch('?slide=2', 3), 2);
+  assert.equal(parseInitialSlideFromSearch('?slide=99', 3), 2);
+  assert.equal(parseInitialSlideFromSearch('?slide=abc', 3), 0);
 });

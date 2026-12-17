@@ -1,13 +1,14 @@
 import { useEffect, useState, type MouseEvent, type ReactNode } from 'react';
 import {
-  classifyStageClick,
   computeStageScale,
+  resolveStageClickAction,
 } from '../engine/deckLogic';
 
 interface StageViewportProps {
   children: ReactNode;
   cursorHidden: boolean;
   currentSlideIndex: number;
+  totalSlides: number;
   hudVisible: boolean;
   onNavigateNext: () => void;
   onNavigatePrev: () => void;
@@ -19,6 +20,7 @@ export function StageViewport({
   children,
   cursorHidden,
   currentSlideIndex,
+  totalSlides,
   hudVisible,
   onNavigateNext,
   onNavigatePrev,
@@ -47,7 +49,12 @@ export function StageViewport({
   }, []);
 
   const handleStageClick = (event: MouseEvent<HTMLElement>) => {
-    const direction = classifyStageClick(event.clientX, window.innerWidth);
+    const direction = resolveStageClickAction(
+      event.clientX,
+      window.innerWidth,
+      currentSlideIndex,
+      totalSlides,
+    );
     if (direction === 'prev') {
       onNavigatePrev();
     } else {
