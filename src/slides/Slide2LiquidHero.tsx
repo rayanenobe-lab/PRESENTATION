@@ -8,7 +8,7 @@ import {
   ShoppingBag,
   SkipForward,
 } from 'lucide-react';
-import slide2PhoneImg from '../assets/slide2-phone.jpg';
+import slide2CardImg from '../assets/slide2-card-portrait.png';
 import slide2PortraitImg from '../assets/slide2-studio-portrait.jpg';
 import { LUXURY_EASE, type SlideComponentProps } from './types';
 
@@ -428,9 +428,9 @@ export function Slide2LiquidHero({
 
         <div className="mb-[18px] h-[290px] w-full overflow-hidden rounded-[20px]">
           <img
-            src={slide2PhoneImg}
-            alt="Interaction client mobile"
-            className="h-full w-full scale-[1.03] object-cover"
+            src={slide2CardImg}
+            alt="Portrait beauté aux lèvres bordeaux"
+            className="h-full w-full object-cover object-center"
             draggable={false}
           />
         </div>
