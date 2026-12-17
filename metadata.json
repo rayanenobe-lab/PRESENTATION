@@ -1,0 +1,6 @@
+{
+  "name": "SalesTech — Keynote Deck",
+  "description": "Interactive 1920×1080 luxury web presentation deck engineered for live stage projection.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

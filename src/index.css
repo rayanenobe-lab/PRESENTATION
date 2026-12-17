@@ -1,0 +1,145 @@
+@import "tailwindcss";
+
+@layer base {
+  html,
+  body,
+  #root {
+    margin: 0;
+    padding: 0;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    background-color: #000000;
+    font-family:
+      'Inter',
+      -apple-system,
+      BlinkMacSystemFont,
+      'SF Pro Display',
+      'Helvetica Neue',
+      sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+    user-select: none;
+  }
+}
+
+/* Fixed 1920x1080 Master Stage Typography & Selective Gradient Fills */
+.slide-stage {
+  width: 1920px;
+  height: 1080px;
+  background-color: #000000;
+  position: relative;
+  overflow: hidden;
+  transform-origin: center center;
+  will-change: transform;
+}
+
+.slide1-corner-header {
+  font-size: 21px;
+  font-weight: 400;
+  letter-spacing: 0.04em;
+  color: #a2a2a8;
+  text-transform: uppercase;
+  line-height: 1;
+}
+
+.slide1-subtitle {
+  font-size: 36px;
+  font-weight: 400;
+  letter-spacing: -0.01em;
+  color: #9e9ea4;
+  line-height: 1.2;
+}
+
+.slide1-headline {
+  font-size: 66px;
+  font-weight: 560;
+  line-height: 1.24;
+  letter-spacing: -0.025em;
+}
+
+.slide1-caption {
+  font-size: 29px;
+  font-weight: 400;
+  line-height: 1.42;
+  color: #9c9ca2;
+  letter-spacing: -0.01em;
+}
+
+/* Exact Selective Gradient Text Fills */
+.slide1-grad-desaffection {
+  background: linear-gradient(90deg, #8da2c8 0%, #b8b2c4 48%, #e6ac90 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: transparent;
+}
+
+.slide1-grad-acte {
+  background: linear-gradient(90deg, #8ea4ca 0%, #c7c6d0 50%, #e4c2ae 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: transparent;
+}
+
+.slide1-grad-salestech {
+  background: linear-gradient(90deg, #f2a27e 0%, #e07a47 55%, #cc5c28 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: transparent;
+}
+
+.slide1-grad-perenniser {
+  background: linear-gradient(90deg, #ee9b72 0%, #df743f 50%, #c85320 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: transparent;
+}
+
+/* Specular Metallic Sheen Overlay (clipped strictly to glyphs) */
+.slide1-sheen-text {
+  background: linear-gradient(
+    112deg,
+    transparent 0%,
+    transparent 36%,
+    rgba(255, 250, 245, 0.85) 48%,
+    rgba(255, 255, 255, 0.98) 50%,
+    rgba(255, 242, 232, 0.78) 52%,
+    transparent 64%,
+    transparent 100%
+  );
+  background-size: 260% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: transparent;
+}
+
+/* Phase 1: Silk Light Thread */
+.silk-thread-core {
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(141, 162, 200, 0.35) 14%,
+    #8da2c8 32%,
+    #f6ece4 50%,
+    #e88b5a 68%,
+    rgba(232, 139, 90, 0.35) 86%,
+    transparent 100%
+  );
+}
+
+.silk-thread-bloom {
+  background: linear-gradient(
+    90deg,
+    transparent 4%,
+    rgba(141, 162, 200, 0.32) 32%,
+    rgba(240, 205, 185, 0.24) 50%,
+    rgba(232, 139, 90, 0.32) 68%,
+    transparent 96%
+  );
+}
