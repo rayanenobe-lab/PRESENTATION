@@ -39,12 +39,19 @@ function MaskedDisplayLine({
   delay,
   reducedMotion,
 }: MaskedDisplayLineProps) {
+  const [settled, setSettled] = useState(reducedMotion);
+
   return (
-    <div className="overflow-hidden py-[4px] -my-[4px]">
+    <div
+      className={`${
+        settled ? 'overflow-visible' : 'overflow-hidden'
+      } pt-[18px] pb-[6px] -mt-[18px] -mb-[6px]`}
+    >
       <motion.div
         className="whitespace-nowrap"
         initial={reducedMotion ? { opacity: 1, y: 0 } : { opacity: 0, y: 40 }}
         animate={{ opacity: 1, y: 0 }}
+        onAnimationComplete={() => setSettled(true)}
         transition={{
           duration: reducedMotion ? 0 : 0.56,
           delay: reducedMotion ? 0 : delay,
@@ -131,17 +138,8 @@ export function Slide2LiquidHero({
         <img
           src={slide2PortraitImg}
           alt="Portrait de présentation SalesTech dans un éclairage studio ambre"
-          className="h-full w-full object-cover"
+          className="h-full w-full object-cover object-center"
           draggable={false}
-        />
-        {/* Subtle dark-amber studio vignette framing edges */}
-        <div
-          aria-hidden="true"
-          className="absolute inset-0"
-          style={{
-            background:
-              'radial-gradient(ellipse 92% 96% at 62% 48%, transparent 52%, rgba(22, 7, 2, 0.36) 100%)',
-          }}
         />
       </motion.div>
 
@@ -299,7 +297,7 @@ export function Slide2LiquidHero({
       {/* Layer C — Floating Liquid Glass Callout (SANS LENDEMAIN) */}
       <motion.aside
         onClick={(e) => e.stopPropagation()}
-        className="liquid-glass liquid-sheen-interactive absolute top-[497px] left-[675px] z-20 w-[235px] rounded-[18px] px-[18px] py-[16px]"
+        className="liquid-glass liquid-sheen-interactive absolute top-[488px] left-[690px] z-20 w-[248px] rounded-[18px] px-[16px] py-[11px]"
         initial={reducedMotion ? { opacity: 1, y: 0 } : { opacity: 0, y: 28 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{
@@ -308,10 +306,10 @@ export function Slide2LiquidHero({
           ease: LUXURY_EASE,
         }}
       >
-        <p className="mb-[6px] text-[13.5px] font-semibold tracking-[0.015em] text-white uppercase">
+        <p className="mb-[3px] text-[13px] font-semibold tracking-[0.015em] text-white uppercase">
           SANS LENDEMAIN
         </p>
-        <p className="text-[12.5px] leading-[1.38] font-normal text-white/88">
+        <p className="text-[12px] leading-[1.32] font-normal text-white/88">
           Par quels leviers la SalesTech parvient-elle à raviver la confiance et
           à pérenniser le lien commercial ?
         </p>
@@ -363,10 +361,10 @@ export function Slide2LiquidHero({
         </motion.div>
       </div>
 
-      {/* Layer C — Bottom-Center Editorial Copy & CTAs */}
+      {/* Layer C — Bottom-Center Editorial Copy & CTAs (clean over raw portrait/orange bg) */}
       <motion.div
         onClick={(e) => e.stopPropagation()}
-        className="absolute bottom-[74px] left-[810px] z-20 w-[536px]"
+        className="absolute bottom-[74px] left-[810px] z-20 w-[536px] border-0 bg-transparent shadow-none backdrop-blur-none"
         initial={reducedMotion ? { opacity: 1, y: 0 } : { opacity: 0, y: 28 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{
@@ -375,7 +373,7 @@ export function Slide2LiquidHero({
           ease: LUXURY_EASE,
         }}
       >
-        <p className="mb-[26px] text-[17.5px] leading-[1.46] font-normal text-white/92">
+        <p className="mb-[26px] text-[17.5px] leading-[1.46] font-normal text-white/95">
           Lorsque le départ d&apos;un client devient visible, la confiance est
           déjà rompue et le lien commercial perdu. Découvrez comment la
           SalesTech prévient l&apos;attrition et pérennise le lien.
@@ -385,7 +383,7 @@ export function Slide2LiquidHero({
           <button
             type="button"
             onClick={stopInteractiveClick()}
-            className="liquid-sheen-interactive relative flex h-[60px] items-center gap-[18px] rounded-full bg-white pl-[26px] pr-[8px] text-[14.5px] font-semibold tracking-[0.01em] text-[#141416] uppercase whitespace-nowrap shadow-[0_18px_40px_rgba(0,0,0,0.3)] transition-transform duration-200 hover:scale-[1.02] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white/60"
+            className="liquid-sheen-interactive relative flex h-[60px] items-center gap-[18px] rounded-full bg-white pl-[26px] pr-[8px] text-[14.5px] font-semibold tracking-[0.01em] text-[#141416] uppercase whitespace-nowrap transition-transform duration-200 hover:scale-[1.02] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white/60"
           >
             <span>RAVIVER LA CONFIANCE</span>
             <span className="flex h-[44px] w-[44px] items-center justify-center rounded-full bg-[#FF6B0A] text-white">
@@ -396,7 +394,7 @@ export function Slide2LiquidHero({
           <button
             type="button"
             onClick={stopInteractiveClick()}
-            className="liquid-glass-dark-pill liquid-sheen-interactive relative flex h-[60px] items-center gap-[18px] rounded-full pl-[24px] pr-[8px] text-[14.5px] font-medium tracking-[0.01em] text-white uppercase whitespace-nowrap transition-transform duration-200 hover:scale-[1.02] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white/60"
+            className="liquid-glass liquid-sheen-interactive relative flex h-[60px] items-center gap-[18px] rounded-full pl-[24px] pr-[8px] text-[14.5px] font-medium tracking-[0.01em] text-white uppercase whitespace-nowrap transition-transform duration-200 hover:scale-[1.02] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white/60"
           >
             <span>NOTRE APPROCHE</span>
             <span className="flex h-[44px] w-[44px] items-center justify-center rounded-full bg-white text-[#141416]">
