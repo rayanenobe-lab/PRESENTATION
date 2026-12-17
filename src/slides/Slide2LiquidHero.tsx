@@ -8,7 +8,7 @@ import {
   ShoppingBag,
   SkipForward,
 } from 'lucide-react';
-import slide2CardImg from '../assets/slide2-card-portrait.png';
+import slide2CardImg from '../assets/images/regenerated_image_1797530424077.png';
 import slide2PortraitImg from '../assets/slide2-studio-portrait.jpg';
 import { LUXURY_EASE, type SlideComponentProps } from './types';
 
